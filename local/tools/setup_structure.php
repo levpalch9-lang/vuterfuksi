@@ -40,13 +40,13 @@ function nordenEnsureBlock(string $code, string $name): int
     return (int)$id;
 }
 
-function nordenEnsureProperty(int $iblockId, string $code, string $name, string $type): int
+function nordenEnsureProperty(int $iblockId, string $code, string $name, string $type, ?int $linkIblockId = null): int
 {
     $row = CIBlockProperty::GetList([], ['IBLOCK_ID'=>$iblockId,'CODE'=>$code])->Fetch();
     if ($row) {
-        if ($type === 'E' && (int)($row['LINK_IBLOCK_ID'] ?? 0) === 0) {
+        if ($type === 'E' && $linkIblockId > 0 && (int)($row['LINK_IBLOCK_ID'] ?? 0) !== $linkIblockId) {
             $property = new CIBlockProperty();
-            if (!$property->Update((int)$row['ID'], ['LINK_IBLOCK_ID'=>$iblockId])) {
+            if (!$property->Update((int)$row['ID'], ['LINK_IBLOCK_ID'=>$linkIblockId])) {
                 throw new RuntimeException($property->LAST_ERROR ?: 'Не удалось настроить привязку свойства '.$code);
             }
         }
@@ -63,7 +63,7 @@ function nordenEnsureProperty(int $iblockId, string $code, string $name, string 
         'PROPERTY_TYPE'=>$type,
         'MULTIPLE'=>'N',
         'IS_REQUIRED'=>'N',
-    ] + ($type === 'E' ? ['LINK_IBLOCK_ID'=>$iblockId] : []));
+    ] + ($type === 'E' && $linkIblockId > 0 ? ['LINK_IBLOCK_ID'=>$linkIblockId] : []));
     if (!$id) throw new RuntimeException($property->LAST_ERROR ?: 'Не удалось создать свойство '.$code);
     return (int)$id;
 }
@@ -151,11 +151,11 @@ try {
         ['CATEGORY','Категория (название раздела)','S'],
         ['PHOTO','Изображение','F'],
         ['IMAGE_URL','Внешняя ссылка на изображение','S'],
-        ['RELATED','Связанные товары','E'],
         ['AVAILABILITY','Статус наличия','L'],
     ] as $property) {
         nordenEnsureProperty($products,$property[0],$property[1],$property[2]);
     }
+    nordenEnsureProperty($products,'RELATED','Связанные товары','E',$products);
     $availabilityId = nordenEnsureProperty($products,'AVAILABILITY','Статус наличия','L');
     if (!CIBlockPropertyEnum::GetList(['SORT'=>'ASC'],['PROPERTY_ID'=>$availabilityId])->Fetch()) {
         $enum = new CIBlockPropertyEnum();
@@ -171,7 +171,6 @@ try {
         ['USER_ID','Пользователь','N'],
         ['STATUS','Статус','S'],
         ['TOTAL','Сумма','N'],
-        ['PRODUCT_ID','Товар','E'],
         ['PRODUCT_NAME','Название товара','S'],
         ['QUANTITY','Количество','N'],
         ['UNIT_PRICE','Цена за единицу','N'],
