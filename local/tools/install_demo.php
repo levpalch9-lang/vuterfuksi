@@ -29,7 +29,9 @@ function nordenProperty($iblockId,$code,$name,$type='S',$sort=100) {
 }
 function nordenDownloadPicture($url,$fileName) {
   if (!function_exists('curl_init')) return false;
-  $temp=tempnam(sys_get_temp_dir(),'norden').'.jpg';
+  $tempBase=tempnam(sys_get_temp_dir(),'norden');
+  $temp=$tempBase.'.jpg';
+  @unlink($tempBase);
   $ch=curl_init($url);
   $fp=fopen($temp,'wb');
   if (!$fp) return false;
@@ -60,10 +62,10 @@ try {
     $editorGroupId=(int)$group->Add(['ACTIVE'=>'Y','C_SORT'=>300,'NAME'=>'Контент-менеджер','STRING_ID'=>'NORDEN_EDITOR','DESCRIPTION'=>'Может редактировать новости NORDEN, без административного доступа к настройкам модулей.']);
   }
   if ($editorGroupId) {
-    CIBlock::SetPermission($news,[$editorGroupId=>'W',2=>'R']);
-    CIBlock::SetPermission($products,[$editorGroupId=>'R',2=>'R']);
-    CIBlock::SetPermission($orders,[$editorGroupId=>'R',2=>'R']);
-    CIBlock::SetPermission($feedback,[$editorGroupId=>'R',2=>'R']);
+    CIBlock::SetPermission($news,[1=>'X',2=>'R',$editorGroupId=>'W']);
+    CIBlock::SetPermission($products,[1=>'X',2=>'R',$editorGroupId=>'R']);
+    CIBlock::SetPermission($orders,[1=>'X',2=>'R',$editorGroupId=>'R']);
+    CIBlock::SetPermission($feedback,[1=>'X',2=>'R',$editorGroupId=>'R']);
   }
   foreach ([['PRICE','Цена','N'],['STOCK','Наличие, шт.','N'],['SKU','Артикул','S'],['CATEGORY','Категория','S'],['IMAGE_URL','URL изображения','S'],['PHOTO','Изображение','F']] as $p) nordenProperty($products,$p[0],$p[1],$p[2]);
   foreach ([['IMAGE_URL','URL изображения','S'],['TAG','Тема','S']] as $p) nordenProperty($news,$p[0],$p[1],$p[2]);
@@ -94,7 +96,7 @@ try {
     $fields=['IBLOCK_ID'=>$products,'IBLOCK_SECTION_ID'=>$sections[$g[5]],'ACTIVE'=>'Y','NAME'=>$g[1],'CODE'=>$g[0],'SORT'=>100,'PREVIEW_TEXT'=>$g[2],'DETAIL_TEXT'=>'<p>'.htmlspecialcharsbx($g[2]).'</p>','PREVIEW_TEXT_TYPE'=>'text','DETAIL_TEXT_TYPE'=>'html','PROPERTY_VALUES'=>['PRICE'=>$g[3],'STOCK'=>$g[4],'SKU'=>'NOR-'.strtoupper(substr(md5($g[0]),0,6)),'CATEGORY'=>$g[5],'IMAGE_URL'=>$g[6]]];
     if ($picture) { $fields['PREVIEW_PICTURE']=$picture; $fields['DETAIL_PICTURE']=$picture; $fields['PROPERTY_VALUES']['PHOTO']=$picture; }
     $el=new CIBlockElement();
-    if ($el->Add($fields)) $addedProducts++; else AddMessage2Log('NORDEN product error '.$g[0].': '.$el->LAST_ERROR,'norden');
+    if ($el->Add($fields)) { $addedProducts++; if ($picture && !empty($picture['tmp_name'])) @unlink($picture['tmp_name']); } else { if ($picture && !empty($picture['tmp_name'])) @unlink($picture['tmp_name']); AddMessage2Log('NORDEN product error '.$g[0].': '.$el->LAST_ERROR,'norden'); }
   }
 
   $articles=[
@@ -108,7 +110,7 @@ try {
     $picture=nordenDownloadPicture($a[3],'norden-news-'.$a[0]);
     $f=['IBLOCK_ID'=>$news,'ACTIVE'=>'Y','NAME'=>$a[1],'CODE'=>$a[0],'ACTIVE_FROM'=>ConvertTimeStamp(time()-rand(1,35)*86400,'FULL'),'PREVIEW_TEXT'=>$a[2],'DETAIL_TEXT'=>'<p>'.htmlspecialcharsbx($a[2]).'</p><p>Перед выходом проверяйте прогноз, планируйте маршрут и оставляйте близким информацию о поездке. Хорошее снаряжение помогает сосредоточиться на впечатлениях.</p>','PROPERTY_VALUES'=>['IMAGE_URL'=>$a[3],'TAG'=>$a[4]]];
     if ($picture) { $f['PREVIEW_PICTURE']=$picture; $f['DETAIL_PICTURE']=$picture; }
-    $el=new CIBlockElement(); if ($el->Add($f)) $addedNews++;
+    $el=new CIBlockElement(); if ($el->Add($f)) $addedNews++; if ($picture && !empty($picture['tmp_name'])) @unlink($picture['tmp_name']);
   }
 
   $demoLogin='demo_norden'; $demoEmail='demo@norden.local'; $demoPassword='Norden-demo-2026'; $userId=0;
