@@ -1,6 +1,7 @@
 <?php
 require($_SERVER['DOCUMENT_ROOT'].'/bitrix/header.php');
 $APPLICATION->SetTitle('Личный кабинет');
+CModule::IncludeModule('iblock');
 global $USER;
 ?>
 <main class="page-main"><section class="container section personal-wrap"><div class="breadcrumbs"><a href="/">Главная</a><span>/</span><b>Личный кабинет</b></div>
