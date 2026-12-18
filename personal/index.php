@@ -7,13 +7,13 @@ global $USER;
 <main class="page-main"><section class="container section personal-wrap"><div class="breadcrumbs"><a href="/">Главная</a><span>/</span><b>Личный кабинет</b></div>
 <?php if (!$USER->IsAuthorized()): ?>
   <div class="personal-intro"><p class="eyebrow">NORDEN ACCOUNT</p><h1>Ваши маршруты<br><em>и заказы.</em></h1><p>Войдите, чтобы просмотреть историю заказов.</p></div>
-  <?php $APPLICATION->IncludeComponent('bitrix:system.auth.form','.default',['REGISTER_URL'=>'/personal/register/','FORGOT_PASSWORD_URL'=>'/personal/forgot/','PROFILE_URL'=>'/personal/','SHOW_ERRORS'=>'Y'],false); ?>
+  <div class="contact-form-wrap auth-form-wrap"><?php $APPLICATION->IncludeComponent('bitrix:system.auth.form','.default',['REGISTER_URL'=>'/personal/register/','FORGOT_PASSWORD_URL'=>'/personal/forgot/','PROFILE_URL'=>'/personal/','SHOW_ERRORS'=>'Y'],false); ?></div>
 <?php else:
   $u = CUser::GetByID((int)$USER->GetID())->Fetch();
   $orderBlock = CIBlock::GetList([], ['TYPE'=>'norden','CODE'=>'orders','CHECK_PERMISSIONS'=>'N'])->Fetch();
 ?>
   <div class="personal-intro"><p class="eyebrow">NORDEN ACCOUNT</p><h1>Привет, <em><?=htmlspecialcharsbx($u['NAME'] ?: $u['LOGIN'])?>.</em></h1><p>Здесь собраны ваши данные и история заказов.</p></div>
-  <div class="personal-card"><p class="eyebrow">ПРОФИЛЬ</p><p><b><?=htmlspecialcharsbx(trim($u['NAME'].' '.$u['LAST_NAME']))?></b></p><p><?=htmlspecialcharsbx($u['EMAIL'])?></p><?php $APPLICATION->IncludeComponent('bitrix:main.profile','.default',['SET_TITLE'=>'N','AJAX_MODE'=>'N','SEND_INFO'=>'N','CHECK_RIGHTS'=>'N','USER_PROPERTY'=>[],'USER_PROPERTY_NAME'=>''],false); ?>
+  <div class="personal-card"><p class="eyebrow">ПРОФИЛЬ</p><p><b><?=htmlspecialcharsbx(trim($u['NAME'].' '.$u['LAST_NAME']))?></b></p><p><?=htmlspecialcharsbx($u['EMAIL'])?></p><div class="contact-form-wrap profile-form-wrap"><?php $APPLICATION->IncludeComponent('bitrix:main.profile','.default',['SET_TITLE'=>'N','AJAX_MODE'=>'N','SEND_INFO'=>'N','CHECK_RIGHTS'=>'N','USER_PROPERTY'=>[],'USER_PROPERTY_NAME'=>''],false); ?></div>
   <a href="/?logout=yes" class="text-link">Выйти из аккаунта ↗</a></div>
   <h2 class="personal-orders-title">История заказов</h2>
   <?php if ($orderBlock):
