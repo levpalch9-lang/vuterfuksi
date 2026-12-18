@@ -12,6 +12,11 @@ global $USER;
   $u = CUser::GetByID((int)$USER->GetID())->Fetch();
   $orderBlock = CIBlock::GetList([], ['TYPE'=>'norden','CODE'=>'orders','CHECK_PERMISSIONS'=>'N'])->Fetch();
   $newsBlock = CIBlock::GetList([], ['TYPE'=>'norden','CODE'=>'news','CHECK_PERMISSIONS'=>'N'])->Fetch();
+  $by = 'c_sort';
+  $groupOrder = 'asc';
+  $managerGroup = CGroup::GetList($by,$groupOrder,['STRING_ID'=>'norden_content_manager'])->Fetch();
+  $managerGroupId = $managerGroup ? (int)$managerGroup['ID'] : 0;
+  $isContentManager = $USER->IsAdmin() || ($managerGroupId > 0 && in_array($managerGroupId,$USER->GetUserGroupArray(),true));
 ?>
   <div class="personal-intro"><p class="eyebrow">NORDEN ACCOUNT</p><h1>Привет, <em><?=htmlspecialcharsbx($u['NAME'] ?: $u['LOGIN'])?>.</em></h1><p>Здесь собраны ваши данные, публикации и история заказов.</p></div>
   <div class="personal-card"><p class="eyebrow">ПРОФИЛЬ</p><p><b><?=htmlspecialcharsbx(trim($u['NAME'].' '.$u['LAST_NAME']))?></b></p><p><?=htmlspecialcharsbx($u['EMAIL'])?></p><div class="contact-form-wrap profile-form-wrap"><?php $APPLICATION->IncludeComponent('bitrix:main.profile','.default',['SET_TITLE'=>'N','AJAX_MODE'=>'N','SEND_INFO'=>'N','CHECK_RIGHTS'=>'N','USER_PROPERTY'=>[],'USER_PROPERTY_NAME'=>''],false); ?></div>
@@ -29,7 +34,7 @@ global $USER;
       while ($newsItem = $newsItems->GetNext()) $authoredNews[] = $newsItem;
   }
   ?>
-  <div class="personal-orders-heading"><div><p class="eyebrow">ВАША РАБОТА</p><h2 class="personal-orders-title">Мои публикации</h2></div><a class="text-link" href="/news/">К новостям ↗</a></div>
+  <div class="personal-orders-heading"><div><p class="eyebrow">ВАША РАБОТА</p><h2 class="personal-orders-title">Мои публикации</h2></div><?php if ($isContentManager): ?><a class="text-link" href="/news/add/">Добавить материал ↗</a><?php else: ?><a class="text-link" href="/news/">К новостям ↗</a><?php endif; ?></div>
   <?php if ($authoredNews): ?>
     <div class="table-wrap"><table class="orders-table"><thead><tr><th>Материал</th><th>Создан</th><th>Состояние</th></tr></thead><tbody>
     <?php foreach ($authoredNews as $item): ?>
