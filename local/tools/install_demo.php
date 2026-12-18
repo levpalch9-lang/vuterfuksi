@@ -50,6 +50,9 @@ try {
     $type=new CIBlockType();
     if (!$type->Add(['ID'=>'norden','SECTIONS'=>'Y','IN_RSS'=>'N','SORT'=>100,'LANG'=>['ru'=>['NAME'=>'NORDEN','SECTION_NAME'=>'Категории','ELEMENT_NAME'=>'Записи']]])) throw new Exception('Не удалось создать тип инфоблоков: '.$type->LAST_ERROR);
   }
+  $siteUpdater=new CSite();
+  if (!$siteUpdater->Update(SITE_ID,['SITE_NAME'=>'NORDEN','TEMPLATE'=>[['CONDITION'=>'','SORT'=>1,'TEMPLATE'=>'norden']]])) throw new Exception('Не удалось назначить шаблон NORDEN: '.$siteUpdater->LAST_ERROR);
+
   COption::SetOptionString('main','new_user_registration','Y');
   COption::SetOptionString('main','new_user_registration_email_confirmation','Y');
   COption::SetOptionString('main','captcha_registration','Y');
