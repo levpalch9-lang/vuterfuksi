@@ -104,13 +104,13 @@ function nordenEnsureEventType(string $eventName, string $name, string $descript
     }
 }
 
-function nordenEnsureMailTemplate(string $eventName, string $subject, string $message): void
+function nordenEnsureMailTemplate(string $eventName, string $subject, string $message): int
 {
     $existing = CEventMessage::GetList(['ID'=>'ASC'], ['EVENT_NAME'=>$eventName,'LID'=>SITE_ID])->Fetch();
-    if ($existing) return;
+    if ($existing) return (int)$existing['ID'];
 
     $template = new CEventMessage();
-    if (!$template->Add([
+    $id = $template->Add([
         'ACTIVE'=>'Y',
         'EVENT_NAME'=>$eventName,
         'LID'=>[SITE_ID],
@@ -119,9 +119,11 @@ function nordenEnsureMailTemplate(string $eventName, string $subject, string $me
         'SUBJECT'=>$subject,
         'BODY_TYPE'=>'text',
         'MESSAGE'=>$message,
-    ])) {
+    ]);
+    if (!$id) {
         throw new RuntimeException($template->LAST_ERROR ?: 'Не удалось создать почтовый шаблон '.$eventName);
     }
+    return (int)$id;
 }
 
 try {
@@ -236,11 +238,12 @@ try {
         'Обратная связь с сайта NORDEN',
         "#EMAIL_TO# — адрес получателя\n#AUTHOR# — имя отправителя\n#AUTHOR_EMAIL# — e-mail отправителя\n#TEXT# — сообщение"
     );
-    nordenEnsureMailTemplate(
+    $feedbackTemplateId = nordenEnsureMailTemplate(
         'FEEDBACK_FORM',
         'Новое обращение с сайта NORDEN',
         "Новое сообщение с сайта NORDEN.\n\nИмя: #AUTHOR#\nE-mail: #AUTHOR_EMAIL#\n\nСообщение:\n#TEXT#"
     );
+    COption::SetOptionString('norden','feedback_event_template_id',(string)$feedbackTemplateId);
 
     COption::SetOptionString('main','new_user_registration','Y');
     COption::SetOptionString('main','new_user_email_required','Y');
