@@ -1,6 +1,7 @@
 <?php
 require($_SERVER['DOCUMENT_ROOT'].'/bitrix/header.php');
 $APPLICATION->SetTitle('Каталог снаряжения');
+CModule::IncludeModule('iblock');
 $block = CIBlock::GetList([], ['TYPE'=>'norden','CODE'=>'products','CHECK_PERMISSIONS'=>'N'])->Fetch();
 ?>
 <main class="page-main">
