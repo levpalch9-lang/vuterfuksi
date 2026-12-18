@@ -17,7 +17,7 @@ $newsCount = $newsBlock ? CIBlockElement::GetList([], ['IBLOCK_ID'=>(int)$newsBl
     <div class="hero__actions"><a class="button button--light" href="/catalog/">Выбрать снаряжение <span>↗</span></a><a class="text-link text-link--light" href="/about/">Наша философия</a></div>
     <div class="hero__note"><span class="hero__dot"></span> Продумано для настоящих приключений</div>
   </div>
-  <div class="hero__vertical">GO WHERE YOU FEEL ALIVE — 2026</div>
+  <div class="hero__vertical">GO WHERE YOU FEEL ALIVE</div>
 </section>
 <section class="container intro-strip">
   <p>Экипировка — это не просто вещи.<br><strong>Это уверенность на каждом километре.</strong></p>
@@ -48,7 +48,7 @@ $newsCount = $newsBlock ? CIBlockElement::GetList([], ['IBLOCK_ID'=>(int)$newsBl
 <section class="section container">
   <div class="section-heading"><div><p class="eyebrow">ЗАПИСКИ С МАРШРУТОВ</p><h2>Жизнь <em>вне города</em></h2></div><a class="text-link" href="/news/">Все материалы <span>↗</span></a></div>
   <?php if ($newsCount > 0): ?>
-    <?php $APPLICATION->IncludeComponent('bitrix:news.list','norden',['IBLOCK_TYPE'=>'norden','IBLOCK_ID'=>(int)$newsBlock['ID'],'NEWS_COUNT'=>'3','SORT_BY1'=>'ACTIVE_FROM','SORT_ORDER1'=>'DESC','SORT_BY2'=>'SORT','SORT_ORDER2'=>'ASC','FILTER_NAME'=>'','FIELD_CODE'=>['NAME','PREVIEW_TEXT','PREVIEW_PICTURE','DATE_ACTIVE_FROM','DETAIL_PAGE_URL'],'PROPERTY_CODE'=>['IMAGE_URL','TAG'],'CHECK_DATES'=>'Y','DETAIL_URL'=>'/news/#ELEMENT_CODE#/','ACTIVE_DATE_FORMAT'=>'d.m.Y','SET_TITLE'=>'N','SET_BROWSER_TITLE'=>'N','SET_META_KEYWORDS'=>'N','SET_META_DESCRIPTION'=>'N','SET_LAST_MODIFIED'=>'N','INCLUDE_IBLOCK_INTO_CHAIN'=>'N','ADD_SECTIONS_CHAIN'=>'N','CACHE_TYPE'=>'A','CACHE_TIME'=>'1800','CACHE_FILTER'=>'N','CACHE_GROUPS'=>'Y','DISPLAY_TOP_PAGER'=>'N','DISPLAY_BOTTOM_PAGER'=>'N','PAGER_SHOW_ALL'=>'N'],false); ?>
+    <?php $APPLICATION->IncludeComponent('bitrix:news.list','norden',['IBLOCK_TYPE'=>'norden','IBLOCK_ID'=>(int)$newsBlock['ID'],'NEWS_COUNT'=>'3','SORT_BY1'=>'ACTIVE_FROM','SORT_ORDER1'=>'DESC','SORT_BY2'=>'SORT','SORT_ORDER2'=>'ASC','FILTER_NAME'=>'','FIELD_CODE'=>['NAME','PREVIEW_TEXT','PREVIEW_PICTURE','DATE_ACTIVE_FROM','DETAIL_PAGE_URL'],'PROPERTY_CODE'=>['PHOTO','IMAGE_URL','TAG'],'CHECK_DATES'=>'Y','DETAIL_URL'=>'/news/#ELEMENT_CODE#/','ACTIVE_DATE_FORMAT'=>'d.m.Y','SET_TITLE'=>'N','SET_BROWSER_TITLE'=>'N','SET_META_KEYWORDS'=>'N','SET_META_DESCRIPTION'=>'N','SET_LAST_MODIFIED'=>'N','INCLUDE_IBLOCK_INTO_CHAIN'=>'N','ADD_SECTIONS_CHAIN'=>'N','CACHE_TYPE'=>'A','CACHE_TIME'=>'1800','CACHE_FILTER'=>'N','CACHE_GROUPS'=>'Y','DISPLAY_TOP_PAGER'=>'N','DISPLAY_BOTTOM_PAGER'=>'N','PAGER_SHOW_ALL'=>'N'],false); ?>
   <?php else: ?><p class="empty-note">Материалы скоро появятся. Пока можно задать вопрос через форму обратной связи.</p><?php endif; ?>
 </section>
 <section class="newsletter section--cream"><div class="container newsletter__inner"><div><p class="eyebrow">ОСТАВАЙСЯ НА СВЯЗИ</p><h2>Следующий маршрут<br><em>начинается здесь.</em></h2></div><a href="/contacts/" class="button button--dark">Связаться с нами <span>↗</span></a></div></section>
