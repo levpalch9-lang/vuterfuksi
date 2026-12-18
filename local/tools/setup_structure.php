@@ -167,6 +167,7 @@ try {
     }
 
     nordenEnsureProperty($news,'TAG','Тема','S');
+    nordenEnsureProperty($orders,'PRODUCT_ID','Товар','E',$products);
     foreach ([
         ['USER_ID','Пользователь','N'],
         ['STATUS','Статус','S'],
