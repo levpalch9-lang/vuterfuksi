@@ -4,8 +4,8 @@ $APPLICATION->SetTitle('NORDEN — снаряжение для больших м
 CModule::IncludeModule('iblock');
 $newsBlock = CIBlock::GetList([], ['TYPE'=>'norden','CODE'=>'news','CHECK_PERMISSIONS'=>'N'])->Fetch();
 $productBlock = CIBlock::GetList([], ['TYPE'=>'norden','CODE'=>'products','CHECK_PERMISSIONS'=>'N'])->Fetch();
-$productCount = $productBlock ? CIBlockElement::GetList([], ['IBLOCK_ID'=>(int)$productBlock['ID'],'ACTIVE'=>'Y'], [], false, ['ID'])->SelectedRowsCount() : 0;
-$newsCount = $newsBlock ? CIBlockElement::GetList([], ['IBLOCK_ID'=>(int)$newsBlock['ID'],'ACTIVE'=>'Y'], [], false, ['ID'])->SelectedRowsCount() : 0;
+$productCount = $productBlock ? CIBlockElement::GetList([], ['IBLOCK_ID'=>(int)$productBlock['ID'],'ACTIVE'=>'Y'], false, false, ['ID'])->SelectedRowsCount() : 0;
+$newsCount = $newsBlock ? CIBlockElement::GetList([], ['IBLOCK_ID'=>(int)$newsBlock['ID'],'ACTIVE'=>'Y'], false, false, ['ID'])->SelectedRowsCount() : 0;
 ?>
 <main>
 <section class="hero">
