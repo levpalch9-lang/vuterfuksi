@@ -9,28 +9,28 @@ if (is_array($picture) && !empty($picture['SRC'])) {
 } elseif (is_numeric($picture) && (int)$picture > 0) {
     $image = CFile::GetPath((int)$picture);
 }
+$displayProperties = $arResult['DISPLAY_PROPERTIES'] ?? [];
 if ($image === '') {
-    $image = (string)($arResult['DISPLAY_PROPERTIES']['IMAGE_URL']['DISPLAY_VALUE']
-        ?? $arResult['DISPLAY_PROPERTIES']['IMAGE_URL']['VALUE']
-        ?? '');
+    $photo = $displayProperties['PHOTO']['VALUE'] ?? '';
+    if (is_array($photo)) $photo = reset($photo);
+    if (is_numeric($photo) && (int)$photo > 0) $image = CFile::GetPath((int)$photo);
 }
-$tag = $arResult['DISPLAY_PROPERTIES']['TAG']['DISPLAY_VALUE']
-    ?? $arResult['DISPLAY_PROPERTIES']['TAG']['VALUE']
-    ?? 'NORDEN';
-if (is_array($tag)) $tag = implode(', ', $tag);
-$date = $arResult['DISPLAY_ACTIVE_FROM'] ?: ($arResult['ACTIVE_FROM'] ?? '');
+if ($image === '') {
+    $image = (string)($displayProperties['IMAGE_URL']['DISPLAY_VALUE'] ?? $displayProperties['IMAGE_URL']['VALUE'] ?? '');
+}
+$tag = $displayProperties['TAG']['DISPLAY_VALUE'] ?? ($displayProperties['TAG']['VALUE'] ?? 'NORDEN');
+if (is_array($tag)) $tag = implode(', ',$tag);
+$dateRaw = $arResult['ACTIVE_FROM'] ?? '';
+$dateTs = $dateRaw !== '' ? MakeTimeStamp($dateRaw) : 0;
+$date = $dateTs > 0 ? FormatDate('d F Y',$dateTs) : '';
+$dateIso = $dateTs > 0 ? date('Y-m-d',$dateTs) : '';
+$text = trim(strip_tags((string)($arResult['DETAIL_TEXT'] ?: $arResult['PREVIEW_TEXT'])));
 ?>
 <article class="article-detail">
   <a class="text-link" href="/news/">← Все материалы</a>
   <p class="eyebrow"><?=htmlspecialcharsbx((string)$tag)?></p>
   <h1><?=htmlspecialcharsbx($arResult['NAME'])?></h1>
-  <?php if ($date): ?><time><?=htmlspecialcharsbx((string)$date)?></time><?php endif; ?>
-  <?php if ($image): ?><img class="article-detail__image" src="<?=htmlspecialcharsbx($image)?>" alt="<?=htmlspecialcharsbx($arResult['NAME'])?>"><?php endif; ?>
-  <div class="article-detail__text">
-    <?php if (!empty($arResult['DETAIL_TEXT'])): ?>
-      <?=$arResult['DETAIL_TEXT']?>
-    <?php else: ?>
-      <p><?=htmlspecialcharsbx((string)($arResult['PREVIEW_TEXT'] ?? ''))?></p>
-    <?php endif; ?>
-  </div>
+  <?php if ($date): ?><time datetime="<?=htmlspecialcharsbx($dateIso)?>"><?=htmlspecialcharsbx($date)?></time><?php endif; ?>
+  <?php if ($image): ?><img class="article-detail__image" src="<?=htmlspecialcharsbx($image)?>" alt="<?=htmlspecialcharsbx($arResult['NAME'])?>" loading="eager"><?php endif; ?>
+  <?php if ($text !== ''): ?><div class="article-detail__text"><?=nl2br(htmlspecialcharsbx($text))?></div><?php endif; ?>
 </article>
