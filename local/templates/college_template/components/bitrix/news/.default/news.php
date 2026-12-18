@@ -1,0 +1,31 @@
+<?php
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+$APPLICATION->IncludeComponent('bitrix:news.list','norden',[
+    'IBLOCK_TYPE'=>$arParams['IBLOCK_TYPE'],
+    'IBLOCK_ID'=>$arParams['IBLOCK_ID'],
+    'NEWS_COUNT'=>$arParams['NEWS_COUNT'] ?: '12',
+    'SORT_BY1'=>$arParams['SORT_BY1'] ?: 'ACTIVE_FROM',
+    'SORT_ORDER1'=>$arParams['SORT_ORDER1'] ?: 'DESC',
+    'SORT_BY2'=>$arParams['SORT_BY2'] ?: 'SORT',
+    'SORT_ORDER2'=>$arParams['SORT_ORDER2'] ?: 'ASC',
+    'FIELD_CODE'=>$arParams['LIST_FIELD_CODE'],
+    'PROPERTY_CODE'=>$arParams['LIST_PROPERTY_CODE'],
+    'CHECK_DATES'=>'Y',
+    'DETAIL_URL'=>$arResult['FOLDER'].$arResult['URL_TEMPLATES']['detail'],
+    'ACTIVE_DATE_FORMAT'=>$arParams['ACTIVE_DATE_FORMAT'] ?: 'd.m.Y',
+    'SET_TITLE'=>'N',
+    'SET_STATUS_404'=>'N',
+    'INCLUDE_IBLOCK_INTO_CHAIN'=>'N',
+    'ADD_SECTIONS_CHAIN'=>'N',
+    'CACHE_TYPE'=>$arParams['CACHE_TYPE'] ?: 'A',
+    'CACHE_TIME'=>$arParams['CACHE_TIME'] ?: '1800',
+    'CACHE_FILTER'=>'N',
+    'CACHE_GROUPS'=>'Y',
+    'DISPLAY_TOP_PAGER'=>'N',
+    'DISPLAY_BOTTOM_PAGER'=>'Y',
+    'PAGER_TEMPLATE'=>$arParams['PAGER_TEMPLATE'] ?: '',
+    'PAGER_SHOW_ALWAYS'=>'N',
+    'PAGER_SHOW_ALL'=>'N',
+    'USE_PERMISSIONS'=>'N',
+],$component);
