@@ -106,8 +106,10 @@ function nordenEnsureEventType(string $eventName, string $name, string $descript
 
 function nordenEnsureMailTemplate(string $eventName, string $subject, string $message): int
 {
-    $existing = CEventMessage::GetList(['ID'=>'ASC'], ['EVENT_NAME'=>$eventName,'LID'=>SITE_ID])->Fetch();
-    if ($existing) return (int)$existing['ID'];
+    $existingTemplates = CEventMessage::GetList(['ID'=>'ASC'], ['EVENT_NAME'=>$eventName,'LID'=>SITE_ID]);
+    while ($existing = $existingTemplates->Fetch()) {
+        if ((string)$existing['SUBJECT'] === $subject) return (int)$existing['ID'];
+    }
 
     $template = new CEventMessage();
     $id = $template->Add([
@@ -217,7 +219,7 @@ try {
     ]);
 
     // Заказы доступны на добавление из кабинета, но не доступны для общего чтения.
-    CIBlock::SetPermission($orders,[1=>'X',2=>'E']);
+    CIBlock::SetPermission($orders,[1=>'X',3=>'E']);
     // Гость может отправить форму, но не может просматривать сохранённые обращения.
     CIBlock::SetPermission($feedback,[1=>'X',2=>'E']);
     CIBlock::SetPermission($about,[1=>'X',2=>'R']);
