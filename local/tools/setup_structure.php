@@ -214,6 +214,12 @@ try {
         $managerGroupId=>'W',
     ]);
 
+    // Заказы доступны на добавление из кабинета, но не доступны для общего чтения.
+    CIBlock::SetPermission($orders,[1=>'X',2=>'E']);
+    // Гость может отправить форму, но не может просматривать сохранённые обращения.
+    CIBlock::SetPermission($feedback,[1=>'X',2=>'E']);
+    CIBlock::SetPermission($about,[1=>'X',2=>'R']);
+
     nordenEnsureEventType(
         'NORDEN_NEW_PRODUCT',
         'Добавлен товар NORDEN',
@@ -239,6 +245,19 @@ try {
     COption::SetOptionString('main','new_user_registration','Y');
     COption::SetOptionString('main','new_user_email_required','Y');
     COption::SetOptionString('main','new_user_registration_email_confirmation','Y');
+
+    // Файлы страниц копируются на сервер напрямую, поэтому добавляем правила ЧПУ программно.
+    $rewriteRules = [
+        ['SITE_ID'=>SITE_ID,'CONDITION'=>'#^/catalog/#','RULE'=>'','ID'=>'bitrix:catalog','PATH'=>'/catalog/index.php'],
+        ['SITE_ID'=>SITE_ID,'CONDITION'=>'#^/news/#','RULE'=>'','ID'=>'bitrix:news','PATH'=>'/news/index.php'],
+    ];
+    foreach ($rewriteRules as $rule) {
+        $existingRule = CUrlRewriter::GetList([],[
+            'SITE_ID'=>SITE_ID,
+            'CONDITION'=>$rule['CONDITION'],
+        ])->Fetch();
+        if (!$existingRule) CUrlRewriter::Add($rule);
+    }
 
     $site = new CSite();
     $siteRow = CSite::GetByID(SITE_ID)->Fetch();
