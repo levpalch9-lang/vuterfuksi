@@ -13,7 +13,8 @@ global $USER;
   $orderBlock = CIBlock::GetList([], ['TYPE'=>'norden','CODE'=>'orders','CHECK_PERMISSIONS'=>'N'])->Fetch();
 ?>
   <div class="personal-intro"><p class="eyebrow">NORDEN ACCOUNT</p><h1>Привет, <em><?=htmlspecialcharsbx($u['NAME'] ?: $u['LOGIN'])?>.</em></h1><p>Здесь собраны ваши данные и история заказов.</p></div>
-  <div class="personal-card"><p class="eyebrow">ПРОФИЛЬ</p><p><b><?=htmlspecialcharsbx(trim($u['NAME'].' '.$u['LAST_NAME']))?></b></p><p><?=htmlspecialcharsbx($u['EMAIL'])?></p><a href="/?logout=yes" class="text-link">Выйти из аккаунта ↗</a></div>
+  <div class="personal-card"><p class="eyebrow">ПРОФИЛЬ</p><p><b><?=htmlspecialcharsbx(trim($u['NAME'].' '.$u['LAST_NAME']))?></b></p><p><?=htmlspecialcharsbx($u['EMAIL'])?></p><?php $APPLICATION->IncludeComponent('bitrix:main.profile','.default',['SET_TITLE'=>'N','AJAX_MODE'=>'N','SEND_INFO'=>'N','CHECK_RIGHTS'=>'N','USER_PROPERTY'=>[],'USER_PROPERTY_NAME'=>''],false); ?>
+  <a href="/?logout=yes" class="text-link">Выйти из аккаунта ↗</a></div>
   <h2 class="personal-orders-title">История заказов</h2>
   <?php if ($orderBlock):
     $orders = CIBlockElement::GetList(['ID'=>'DESC'],['IBLOCK_ID'=>(int)$orderBlock['ID'],'ACTIVE'=>'Y','PROPERTY_USER_ID'=>(int)$USER->GetID()],false,['nTopCount'=>20],['ID','NAME','DATE_CREATE','PROPERTY_STATUS','PROPERTY_TOTAL']);
