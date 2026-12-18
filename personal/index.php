@@ -21,7 +21,7 @@ global $USER;
   if ($orderBlock) {
       $orders = CIBlockElement::GetList(
           ['ID'=>'DESC'],
-          ['IBLOCK_ID'=>(int)$orderBlock['ID'],'ACTIVE'=>'Y','PROPERTY_USER_ID'=>(int)$USER->GetID()],
+          ['IBLOCK_ID'=>(int)$orderBlock['ID'],'ACTIVE'=>'Y','PROPERTY_USER_ID'=>(int)$USER->GetID(),'CHECK_PERMISSIONS'=>'N'],
           false,
           ['nTopCount'=>50],
           ['ID','NAME','DATE_CREATE','PROPERTY_STATUS','PROPERTY_TOTAL','PROPERTY_PRODUCT_NAME','PROPERTY_QUANTITY']
