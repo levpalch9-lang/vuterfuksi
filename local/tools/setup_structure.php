@@ -322,7 +322,7 @@ try {
     if ($siteRow) {
         $site->Update(SITE_ID,[
             'SITE_NAME'=>'NORDEN',
-            'TEMPLATE'=>[['CONDITION'=>'','SORT'=>1,'TEMPLATE'=>'norden']],
+            'TEMPLATE'=>[['CONDITION'=>'','SORT'=>1,'TEMPLATE'=>'college_template']],
         ]);
     }
 
