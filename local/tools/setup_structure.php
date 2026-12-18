@@ -43,7 +43,15 @@ function nordenEnsureBlock(string $code, string $name): int
 function nordenEnsureProperty(int $iblockId, string $code, string $name, string $type): int
 {
     $row = CIBlockProperty::GetList([], ['IBLOCK_ID'=>$iblockId,'CODE'=>$code])->Fetch();
-    if ($row) return (int)$row['ID'];
+    if ($row) {
+        if ($type === 'E' && (int)($row['LINK_IBLOCK_ID'] ?? 0) === 0) {
+            $property = new CIBlockProperty();
+            if (!$property->Update((int)$row['ID'], ['LINK_IBLOCK_ID'=>$iblockId])) {
+                throw new RuntimeException($property->LAST_ERROR ?: 'Не удалось настроить привязку свойства '.$code);
+            }
+        }
+        return (int)$row['ID'];
+    }
 
     $property = new CIBlockProperty();
     $id = $property->Add([
@@ -55,7 +63,7 @@ function nordenEnsureProperty(int $iblockId, string $code, string $name, string 
         'PROPERTY_TYPE'=>$type,
         'MULTIPLE'=>'N',
         'IS_REQUIRED'=>'N',
-    ]);
+    ] + ($type === 'E' ? ['LINK_IBLOCK_ID'=>$iblockId] : []));
     if (!$id) throw new RuntimeException($property->LAST_ERROR ?: 'Не удалось создать свойство '.$code);
     return (int)$id;
 }
@@ -161,7 +169,7 @@ try {
     nordenEnsureProperty($news,'TAG','Тема','S');
     foreach ([
         ['USER_ID','Пользователь','N'],
-        ['STATUS','Статус','L'],
+        ['STATUS','Статус','S'],
         ['TOTAL','Сумма','N'],
         ['PRODUCT_ID','Товар','E'],
         ['PRODUCT_NAME','Название товара','S'],
