@@ -2,6 +2,13 @@
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 $this->setFrameMode(true);
 ?>
+<?php
+$prefillProduct = trim((string)($_GET['product'] ?? ''));
+$messageValue = (string)($arResult['MESSAGE'] ?? '');
+if ($messageValue === '' && $prefillProduct !== '') {
+    $messageValue = 'Здравствуйте! Подскажите, пожалуйста, о наличии товара: '.$prefillProduct;
+}
+?>
 <?php if (!empty($arResult['ERROR_MESSAGE'])): ?>
   <div class="norden-feedback-errors" role="alert">
     <?php foreach ($arResult['ERROR_MESSAGE'] as $error): ?>
@@ -27,7 +34,7 @@ $this->setFrameMode(true);
   </label>
 
   <label for="norden-feedback-message">Сообщение
-    <textarea id="norden-feedback-message" name="MESSAGE" rows="5" required><?=htmlspecialcharsbx($arResult['MESSAGE'] ?? '')?></textarea>
+    <textarea id="norden-feedback-message" name="MESSAGE" rows="5" required><?=htmlspecialcharsbx($messageValue)?></textarea>
   </label>
 
   <?php if (($arParams['USE_CAPTCHA'] ?? 'N') === 'Y'): ?>
