@@ -11,10 +11,38 @@ global $USER;
 <?php else:
   $u = CUser::GetByID((int)$USER->GetID())->Fetch();
   $orderBlock = CIBlock::GetList([], ['TYPE'=>'norden','CODE'=>'orders','CHECK_PERMISSIONS'=>'N'])->Fetch();
+  $newsBlock = CIBlock::GetList([], ['TYPE'=>'norden','CODE'=>'news','CHECK_PERMISSIONS'=>'N'])->Fetch();
 ?>
-  <div class="personal-intro"><p class="eyebrow">NORDEN ACCOUNT</p><h1>Привет, <em><?=htmlspecialcharsbx($u['NAME'] ?: $u['LOGIN'])?>.</em></h1><p>Здесь собраны ваши данные и история заказов.</p></div>
+  <div class="personal-intro"><p class="eyebrow">NORDEN ACCOUNT</p><h1>Привет, <em><?=htmlspecialcharsbx($u['NAME'] ?: $u['LOGIN'])?>.</em></h1><p>Здесь собраны ваши данные, публикации и история заказов.</p></div>
   <div class="personal-card"><p class="eyebrow">ПРОФИЛЬ</p><p><b><?=htmlspecialcharsbx(trim($u['NAME'].' '.$u['LAST_NAME']))?></b></p><p><?=htmlspecialcharsbx($u['EMAIL'])?></p><div class="contact-form-wrap profile-form-wrap"><?php $APPLICATION->IncludeComponent('bitrix:main.profile','.default',['SET_TITLE'=>'N','AJAX_MODE'=>'N','SEND_INFO'=>'N','CHECK_RIGHTS'=>'N','USER_PROPERTY'=>[],'USER_PROPERTY_NAME'=>''],false); ?></div>
   <a href="/?logout=yes&amp;<?=htmlspecialcharsbx(bitrix_sessid_get())?>" class="text-link">Выйти из аккаунта ↗</a></div>
+  <?php
+  $authoredNews = [];
+  if ($newsBlock) {
+      $newsItems = CIBlockElement::GetList(
+          ['ID'=>'DESC'],
+          ['IBLOCK_ID'=>(int)$newsBlock['ID'],'CREATED_BY'=>(int)$USER->GetID(),'CHECK_PERMISSIONS'=>'N'],
+          false,
+          ['nTopCount'=>30],
+          ['ID','NAME','CODE','ACTIVE','DATE_CREATE']
+      );
+      while ($newsItem = $newsItems->GetNext()) $authoredNews[] = $newsItem;
+  }
+  ?>
+  <div class="personal-orders-heading"><div><p class="eyebrow">ВАША РАБОТА</p><h2 class="personal-orders-title">Мои публикации</h2></div><a class="text-link" href="/news/">К новостям ↗</a></div>
+  <?php if ($authoredNews): ?>
+    <div class="table-wrap"><table class="orders-table"><thead><tr><th>Материал</th><th>Создан</th><th>Состояние</th></tr></thead><tbody>
+    <?php foreach ($authoredNews as $item): ?>
+      <tr>
+        <td><?php if ($item['ACTIVE']==='Y'): ?><a href="/news/<?=rawurlencode((string)$item['CODE'])?>/"><?=htmlspecialcharsbx($item['NAME'])?></a><?php else: ?><?=htmlspecialcharsbx($item['NAME'])?><?php endif; ?></td>
+        <td><?=htmlspecialcharsbx((string)$item['DATE_CREATE'])?></td>
+        <td><?=($item['ACTIVE']==='Y'?'Опубликована':'На модерации')?></td>
+      </tr>
+    <?php endforeach; ?>
+    </tbody></table></div>
+  <?php else: ?>
+    <p class="empty-note">Вы пока не добавляли публикаций.</p>
+  <?php endif; ?>
   <div class="personal-orders-heading"><div><p class="eyebrow">ВАШИ ПОКУПКИ</p><h2 class="personal-orders-title">История заказов</h2></div><a class="text-link" href="/catalog/">В каталог ↗</a></div>
   <?php
   $orderRows = [];
