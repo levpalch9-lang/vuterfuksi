@@ -89,7 +89,7 @@ function nordenEnsureGroup(): int
 
 function nordenEnsureEventType(string $eventName, string $name, string $description): void
 {
-    $existing = CEventType::GetList(['EVENT_NAME'=>$eventName,'LID'=>'ru'])->Fetch();
+    $existing = CEventType::GetByID($eventName,'ru')->Fetch();
     if ($existing) return;
 
     $event = new CEventType();
@@ -106,7 +106,9 @@ function nordenEnsureEventType(string $eventName, string $name, string $descript
 
 function nordenEnsureMailTemplate(string $eventName, string $subject, string $message): int
 {
-    $existingTemplates = CEventMessage::GetList(['ID'=>'ASC'], ['EVENT_NAME'=>$eventName,'LID'=>SITE_ID]);
+    $by = 'id';
+    $order = 'asc';
+    $existingTemplates = CEventMessage::GetList($by,$order,['TYPE_ID'=>$eventName,'SITE_ID'=>[SITE_ID]]);
     while ($existing = $existingTemplates->Fetch()) {
         if ((string)$existing['SUBJECT'] === $subject) return (int)$existing['ID'];
     }
@@ -130,7 +132,9 @@ function nordenEnsureMailTemplate(string $eventName, string $subject, string $me
 
 function nordenReplaceMailTemplate(string $eventName, string $subject, string $message): int
 {
-    $templates = CEventMessage::GetList(['ID'=>'ASC'], ['EVENT_NAME'=>$eventName,'LID'=>SITE_ID]);
+    $by = 'id';
+    $order = 'asc';
+    $templates = CEventMessage::GetList($by,$order,['TYPE_ID'=>$eventName,'SITE_ID'=>[SITE_ID]]);
     $templateId = 0;
     while ($existing = $templates->Fetch()) {
         if ($templateId === 0) {
