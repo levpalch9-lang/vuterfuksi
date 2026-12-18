@@ -19,7 +19,7 @@ $productBlock = CIBlock::GetList([], ['TYPE'=>'norden','CODE'=>'products','CHECK
 </section>
 <section class="container intro-strip">
   <p>Экипировка — это не просто вещи.<br><strong>Это уверенность на каждом километре.</strong></p>
-  <div class="intro-strip__facts"><span><b>5</b> категорий</span><span><b>8</b> товаров в подборке</span><span><b>3</b> материала о маршрутах</span></div>
+  <div class="intro-strip__facts"><span><b>5</b> категорий</span><span><b>8</b> товаров в каталоге</span><span><b>3</b> материала о маршрутах</span></div>
 </section>
 <section class="section section--cream">
   <div class="container">
