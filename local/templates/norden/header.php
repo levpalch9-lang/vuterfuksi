@@ -2,6 +2,7 @@
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 use Bitrix\Main\Page\Asset;
 Asset::getInstance()->addCss(SITE_TEMPLATE_PATH.'/style.css');
+Asset::getInstance()->addCss(SITE_TEMPLATE_PATH.'/components.css');
 Asset::getInstance()->addJs(SITE_TEMPLATE_PATH.'/script.js');
 ?><!doctype html>
 <html lang="ru">
