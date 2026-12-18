@@ -4,6 +4,8 @@ $APPLICATION->SetTitle('NORDEN — снаряжение для больших м
 CModule::IncludeModule('iblock');
 $newsBlock = CIBlock::GetList([], ['TYPE'=>'norden','CODE'=>'news','CHECK_PERMISSIONS'=>'N'])->Fetch();
 $productBlock = CIBlock::GetList([], ['TYPE'=>'norden','CODE'=>'products','CHECK_PERMISSIONS'=>'N'])->Fetch();
+$productCount = $productBlock ? CIBlockElement::GetList([], ['IBLOCK_ID'=>(int)$productBlock['ID'],'ACTIVE'=>'Y'], [], false, ['ID'])->SelectedRowsCount() : 0;
+$newsCount = $newsBlock ? CIBlockElement::GetList([], ['IBLOCK_ID'=>(int)$newsBlock['ID'],'ACTIVE'=>'Y'], [], false, ['ID'])->SelectedRowsCount() : 0;
 ?>
 <main>
 <section class="hero">
@@ -35,18 +37,18 @@ $productBlock = CIBlock::GetList([], ['TYPE'=>'norden','CODE'=>'products','CHECK
 </section>
 <section class="section container">
   <div class="section-heading"><div><p class="eyebrow">ВЫБОР КОМАНДЫ</p><h2>Проверено <em>на маршруте</em></h2></div><a class="text-link" href="/catalog/">Смотреть всё <span>↗</span></a></div>
-  <?php if ($productBlock): ?>
+  <?php if ($productCount > 0): ?>
     <?php $APPLICATION->IncludeComponent('bitrix:catalog.section','norden',['IBLOCK_TYPE'=>'norden','IBLOCK_ID'=>(int)$productBlock['ID'],'SECTION_ID'=>0,'SECTION_CODE'=>'','SECTION_USER_FIELDS'=>[],'ELEMENT_SORT_FIELD'=>'SORT','ELEMENT_SORT_ORDER'=>'ASC','ELEMENT_SORT_FIELD2'=>'ID','ELEMENT_SORT_ORDER2'=>'DESC','FILTER_NAME'=>'','INCLUDE_SUBSECTIONS'=>'Y','SHOW_ALL_WO_SECTION'=>'Y','PAGE_ELEMENT_COUNT'=>4,'LINE_ELEMENT_COUNT'=>4,'PROPERTY_CODE'=>['PRICE','SKU','STOCK','IMAGE_URL','CATEGORY'],'OFFERS_LIMIT'=>0,'PRICE_CODE'=>[],'USE_PRICE_COUNT'=>'N','SHOW_PRICE_COUNT'=>'1','SET_TITLE'=>'N','SET_BROWSER_TITLE'=>'N','SET_META_KEYWORDS'=>'N','SET_META_DESCRIPTION'=>'N','SET_LAST_MODIFIED'=>'N','ADD_SECTIONS_CHAIN'=>'N','CACHE_TYPE'=>'A','CACHE_TIME'=>'3600','CACHE_GROUPS'=>'Y','DISPLAY_COMPARE'=>'N','SHOW_OLD_PRICE'=>'N','SHOW_DISCOUNT_PERCENT'=>'N','PRODUCT_DISPLAY_MODE'=>'N','HIDE_NOT_AVAILABLE'=>'N','PAGER_TEMPLATE'=>'','DISPLAY_TOP_PAGER'=>'N','DISPLAY_BOTTOM_PAGER'=>'N','COMPATIBLE_MODE'=>'Y'],false); ?>
-  <?php else: ?><p class="empty-note">Каталог наполняется. Если вы ищете конкретную вещь, напишите нам — поможем сориентироваться и уточним доступность.</p><?php endif; ?>
+  <?php else: ?><p class="empty-note">Каталог наполняется. Если вы ищете конкретную вещь, напишите нам — поможем сориентироваться и уточним доступность.</p><?php else: ?><p class="empty-note">Каталог наполняется. Если вы ищете конкретную вещь, напишите нам — поможем сориентироваться и уточним доступность.</p><?php endif; ?>
 </section>
 <section class="story-band">
   <div class="story-band__photo"></div><div class="story-band__copy"><p class="eyebrow eyebrow--light">МЫ ЗНАЕМ, ЗАЧЕМ ТЫ ИДЁШЬ</p><h2>Не продаём вещи.<br><em>Помогаем собирать впечатления.</em></h2><p>Каждый товар в NORDEN проходит отбор по трём критериям: надёжность, функциональность и разумный вес. Без лишнего. Только то, что действительно работает.</p><a class="button button--outline-light" href="/about/">Узнать о нас <span>↗</span></a></div>
 </section>
 <section class="section container">
   <div class="section-heading"><div><p class="eyebrow">ЗАПИСКИ С МАРШРУТОВ</p><h2>Жизнь <em>вне города</em></h2></div><a class="text-link" href="/news/">Все материалы <span>↗</span></a></div>
-  <?php if ($newsBlock): ?>
+  <?php if ($newsCount > 0): ?>
     <?php $APPLICATION->IncludeComponent('bitrix:news.list','norden',['IBLOCK_TYPE'=>'norden','IBLOCK_ID'=>(int)$newsBlock['ID'],'NEWS_COUNT'=>'3','SORT_BY1'=>'ACTIVE_FROM','SORT_ORDER1'=>'DESC','SORT_BY2'=>'SORT','SORT_ORDER2'=>'ASC','FILTER_NAME'=>'','FIELD_CODE'=>['NAME','PREVIEW_TEXT','PREVIEW_PICTURE','DATE_ACTIVE_FROM','DETAIL_PAGE_URL'],'PROPERTY_CODE'=>['IMAGE_URL','TAG'],'CHECK_DATES'=>'Y','DETAIL_URL'=>'/news/#ELEMENT_CODE#/','ACTIVE_DATE_FORMAT'=>'d.m.Y','SET_TITLE'=>'N','SET_BROWSER_TITLE'=>'N','SET_META_KEYWORDS'=>'N','SET_META_DESCRIPTION'=>'N','SET_LAST_MODIFIED'=>'N','INCLUDE_IBLOCK_INTO_CHAIN'=>'N','ADD_SECTIONS_CHAIN'=>'N','CACHE_TYPE'=>'A','CACHE_TIME'=>'1800','CACHE_FILTER'=>'N','CACHE_GROUPS'=>'Y','DISPLAY_TOP_PAGER'=>'N','DISPLAY_BOTTOM_PAGER'=>'N','PAGER_SHOW_ALL'=>'N'],false); ?>
-  <?php endif; ?>
+  <?php else: ?><p class="empty-note">Материалы скоро появятся. Пока можно задать вопрос через форму обратной связи.</p><?php endif; ?>
 </section>
 <section class="newsletter section--cream"><div class="container newsletter__inner"><div><p class="eyebrow">ОСТАВАЙСЯ НА СВЯЗИ</p><h2>Следующий маршрут<br><em>начинается здесь.</em></h2></div><a href="/contacts/" class="button button--dark">Связаться с нами <span>↗</span></a></div></section>
 </main>
