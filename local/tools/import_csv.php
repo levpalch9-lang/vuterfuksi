@@ -69,7 +69,7 @@ $added = 0;
 $updated = 0;
 $errors = 0;
 $line = 1;
-while (($values = fgetcsv($handle, 0, $delimiter, '"', '\\\\')) !== false) {
+while (($values = fgetcsv($handle, 0, $delimiter, '"', '')) !== false) {
     $line++;
     if ($values === [null] || count(array_filter($values, static fn($v) => trim((string)$v) !== '')) === 0) {
         continue;
