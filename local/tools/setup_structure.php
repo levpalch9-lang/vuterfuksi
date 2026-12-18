@@ -128,6 +128,47 @@ function nordenEnsureMailTemplate(string $eventName, string $subject, string $me
     return (int)$id;
 }
 
+function nordenReplaceMailTemplate(string $eventName, string $subject, string $message): int
+{
+    $templates = CEventMessage::GetList(['ID'=>'ASC'], ['EVENT_NAME'=>$eventName,'LID'=>SITE_ID]);
+    $templateId = 0;
+    while ($existing = $templates->Fetch()) {
+        if ($templateId === 0) {
+            $templateId = (int)$existing['ID'];
+        } else {
+            $duplicate = new CEventMessage();
+            if (!$duplicate->Update((int)$existing['ID'], ['ACTIVE'=>'N'])) {
+                throw new RuntimeException($duplicate->LAST_ERROR ?: 'Не удалось отключить лишний шаблон '.$eventName);
+            }
+        }
+    }
+
+    $fields = [
+        'ACTIVE'=>'Y',
+        'EVENT_NAME'=>$eventName,
+        'LID'=>[SITE_ID],
+        'EMAIL_FROM'=>'#DEFAULT_EMAIL_FROM#',
+        'EMAIL_TO'=>'#EMAIL#',
+        'SUBJECT'=>$subject,
+        'BODY_TYPE'=>'text',
+        'MESSAGE'=>$message,
+    ];
+
+    $template = new CEventMessage();
+    if ($templateId > 0) {
+        if (!$template->Update($templateId,$fields)) {
+            throw new RuntimeException($template->LAST_ERROR ?: 'Не удалось обновить шаблон '.$eventName);
+        }
+        return $templateId;
+    }
+
+    $id = $template->Add($fields);
+    if (!$id) {
+        throw new RuntimeException($template->LAST_ERROR ?: 'Не удалось создать шаблон '.$eventName);
+    }
+    return (int)$id;
+}
+
 try {
     if (!CIBlockType::GetByID('norden')->Fetch()) {
         $type = new CIBlockType();
@@ -247,9 +288,21 @@ try {
     );
     COption::SetOptionString('norden','feedback_event_template_id',(string)$feedbackTemplateId);
 
+    nordenEnsureEventType(
+        'NEW_USER_CONFIRM',
+        'Подтверждение регистрации NORDEN',
+        "#USER_ID# — ID пользователя\n#EMAIL# — e-mail пользователя\n#CONFIRM_CODE# — код подтверждения"
+    );
+    nordenReplaceMailTemplate(
+        'NEW_USER_CONFIRM',
+        'NORDEN — подтвердите регистрацию',
+        "Здравствуйте, #NAME#!\n\nЧтобы завершить регистрацию на сайте NORDEN, перейдите по ссылке:\nhttps://#SERVER_NAME#/personal/confirm/?confirm_user_id=#USER_ID#&confirm_code=#CONFIRM_CODE#\n\nЕсли ссылка не открылась, введите код подтверждения на этой же странице.\n\nС уважением, команда NORDEN."
+    );
+
     COption::SetOptionString('main','new_user_registration','Y');
     COption::SetOptionString('main','new_user_email_required','Y');
     COption::SetOptionString('main','new_user_registration_email_confirmation','Y');
+    COption::SetOptionString('main','captcha_registration','Y');
 
     // Файлы страниц копируются на сервер напрямую, поэтому добавляем правила ЧПУ программно.
     $rewriteRules = [
