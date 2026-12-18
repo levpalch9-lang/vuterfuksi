@@ -39,8 +39,11 @@ if ($cache->InitCache(3600,$cacheId,$cachePath)) {
         foreach ($xml->Valute as $item) {
             $code = (string)$item->CharCode;
             if (!in_array($code,$wanted,true)) continue;
-            $valueText = isset($item->VunitRate) ? (string)$item->VunitRate : (string)$item->Value;
+            $hasUnitRate = isset($item->VunitRate) && trim((string)$item->VunitRate) !== '';
+            $valueText = $hasUnitRate ? (string)$item->VunitRate : (string)$item->Value;
             $value = (float)str_replace(',','.',$valueText);
+            $nominal = max(1,(float)str_replace(',','.',(string)($item->Nominal ?? '1')));
+            if (!$hasUnitRate) $value /= $nominal;
             if ($value <= 0) continue;
             $rates[$code] = [
                 'name'=>(string)$item->Name,
