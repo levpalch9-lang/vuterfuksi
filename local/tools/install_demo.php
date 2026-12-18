@@ -52,6 +52,19 @@ try {
   $news=nordenBlock('news','Новости NORDEN','Новости, маршруты и советы.');
   $orders=nordenBlock('orders','Заказы','История заказов пользователей.');
   $feedback=nordenBlock('feedback','Обращения','Заявки из формы обратной связи.');
+  $byGroup='c_sort'; $orderGroup='asc';
+  $editor=CGroup::GetList($byGroup,$orderGroup,['STRING_ID'=>'NORDEN_EDITOR'])->Fetch();
+  $editorGroupId=$editor ? (int)$editor['ID'] : 0;
+  if (!$editorGroupId) {
+    $group=new CGroup();
+    $editorGroupId=(int)$group->Add(['ACTIVE'=>'Y','C_SORT'=>300,'NAME'=>'Контент-менеджер','STRING_ID'=>'NORDEN_EDITOR','DESCRIPTION'=>'Может редактировать новости NORDEN, без административного доступа к настройкам модулей.']);
+  }
+  if ($editorGroupId) {
+    CIBlock::SetPermission($news,[$editorGroupId=>'W',2=>'R']);
+    CIBlock::SetPermission($products,[$editorGroupId=>'R',2=>'R']);
+    CIBlock::SetPermission($orders,[$editorGroupId=>'R',2=>'R']);
+    CIBlock::SetPermission($feedback,[$editorGroupId=>'R',2=>'R']);
+  }
   foreach ([['PRICE','Цена','N'],['STOCK','Наличие, шт.','N'],['SKU','Артикул','S'],['CATEGORY','Категория','S'],['IMAGE_URL','URL изображения','S'],['PHOTO','Изображение','F']] as $p) nordenProperty($products,$p[0],$p[1],$p[2]);
   foreach ([['IMAGE_URL','URL изображения','S'],['TAG','Тема','S']] as $p) nordenProperty($news,$p[0],$p[1],$p[2]);
   foreach ([['USER_ID','ID пользователя','N'],['STATUS','Статус','S'],['TOTAL','Сумма','N'],['ITEMS','Состав заказа','S']] as $p) nordenProperty($orders,$p[0],$p[1],$p[2]);
@@ -115,7 +128,7 @@ try {
     $template=new CEventMessage(); $template->Add(['ACTIVE'=>'Y','EVENT_NAME'=>'NORDEN_NEW_PRODUCT','LID'=>[SITE_ID],'EMAIL_FROM'=>'#DEFAULT_EMAIL_FROM#','EMAIL_TO'=>'hello@norden-outdoor.ru','SUBJECT'=>'Новый товар NORDEN: #NAME#','BODY'=>'Добавлен товар #NAME# (ID #ID#, код #CODE#).']);
   }
   echo '<div style="font:16px/1.6 Arial,sans-serif;max-width:760px;margin:40px auto;padding:30px;background:#f3f2ec;color:#202923">';
-  echo '<h1>NORDEN: установка завершена</h1><p>Создано инфоблоков: 4. Добавлено новых товаров: '.(int)$addedProducts.'; новостей: '.(int)$addedNews.'; заказов: '.(int)$addedOrders.'.</p>';
+  echo '<h1>NORDEN: установка завершена</h1><p>Создано инфоблоков: 4. Группа контент-менеджеров: '.(int)$editorGroupId.'. Добавлено новых товаров: '.(int)$addedProducts.'; новостей: '.(int)$addedNews.'; заказов: '.(int)$addedOrders.'.</p>';
   echo '<p>Тестовая учётная запись: <b>'.htmlspecialcharsbx($demoLogin).'</b><br>Пароль: <b>'.htmlspecialcharsbx($demoPassword).'</b></p>';
   echo '<p><a href="/">Открыть сайт</a> · <a href="/bitrix/admin/iblock_admin.php?lang=ru">Инфоблоки в админке</a></p>';
   echo '<p style="color:#9a4f30"><b>Важно:</b> удалите /local/tools/install_demo.php после завершения настройки и смените пароль тестового пользователя.</p></div>';
