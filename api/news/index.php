@@ -29,13 +29,18 @@ $query = CIBlockElement::GetList(
     ['IBLOCK_ID'=>(int)$block['ID'],'ACTIVE'=>'Y','ACTIVE_DATE'=>'Y'],
     false,
     ['nTopCount'=>3],
-    ['ID','NAME','CODE','PREVIEW_TEXT','PREVIEW_PICTURE','ACTIVE_FROM']
+    ['ID','NAME','CODE','PREVIEW_TEXT','PREVIEW_PICTURE','ACTIVE_FROM','PROPERTY_PHOTO','PROPERTY_IMAGE_URL']
 );
 while ($item = $query->GetNext()) {
     $image = '';
     if (!empty($item['PREVIEW_PICTURE'])) {
         $image = CFile::GetPath((int)$item['PREVIEW_PICTURE']);
     }
+    if ($image === '' && !empty($item['PROPERTY_PHOTO_VALUE'])) {
+        $photoId = is_array($item['PROPERTY_PHOTO_VALUE']) ? reset($item['PROPERTY_PHOTO_VALUE']) : $item['PROPERTY_PHOTO_VALUE'];
+        if (is_numeric($photoId) && (int)$photoId > 0) $image = CFile::GetPath((int)$photoId);
+    }
+    if ($image === '') $image = (string)($item['PROPERTY_IMAGE_URL_VALUE'] ?? '');
     $items[] = [
         'id'=>(int)$item['ID'],
         'title'=>(string)$item['NAME'],
