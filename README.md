@@ -19,7 +19,7 @@
 
 NORDEN разворачивается отдельно от остальных сайтов, в своей папке и со своей базой MySQL. Старые сайты и базы не удаляются и не изменяются.
 
-**Текущая конфигурация:** каталог `norden/public_html`, адрес `http://levislmf.beget.tech/`, база `levislmf_norden`, пользователь `levislmf_norden`, сервер БД `localhost`. Пароль базы в репозитории не хранится.
+**Текущая конфигурация:** каталог `norden/public_html`, адрес `http://levislmf.beget.tech/`, база `levislmf_norden`, пользователь `levislmf_norden`, сервер БД `localhost`. Минимум для CMS: PHP 8.2 и MySQL 8.0; рекомендуется PHP 8.4 или новее. Точную совместимость окружения проверит мастер BitrixSetup. Пароль базы в репозитории не хранится.
 
 Пошаговая инструкция с учётом уже загруженного `bitrixsetup.php): [docs/BEGET-DEPLOY.md](docs/BEGET-DEPLOY.md).
 
