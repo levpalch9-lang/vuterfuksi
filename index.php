@@ -37,6 +37,10 @@ $productBlock = CIBlock::GetList([], ['TYPE'=>'norden','CODE'=>'products','CHECK
     <?php $APPLICATION->IncludeComponent('bitrix:catalog.section','norden',['IBLOCK_TYPE'=>'norden','IBLOCK_ID'=>(int)$productBlock['ID'],'SECTION_ID'=>0,'SECTION_CODE'=>'','SECTION_USER_FIELDS'=>[],'ELEMENT_SORT_FIELD'=>'PROPERTY_FEATURED','ELEMENT_SORT_ORDER'=>'DESC','ELEMENT_SORT_FIELD2'=>'SORT','ELEMENT_SORT_ORDER2'=>'ASC','FILTER_NAME'=>'','INCLUDE_SUBSECTIONS'=>'Y','SHOW_ALL_WO_SECTION'=>'Y','PAGE_ELEMENT_COUNT'=>4,'LINE_ELEMENT_COUNT'=>4,'PROPERTY_CODE'=>['PRICE','SKU','STOCK','IMAGE_URL','CATEGORY'],'OFFERS_LIMIT'=>0,'PRICE_CODE'=>[],'USE_PRICE_COUNT'=>'N','SHOW_PRICE_COUNT'=>'1','SET_TITLE'=>'N','SET_BROWSER_TITLE'=>'N','SET_META_KEYWORDS'=>'N','SET_META_DESCRIPTION'=>'N','SET_LAST_MODIFIED'=>'N','ADD_SECTIONS_CHAIN'=>'N','CACHE_TYPE'=>'A','CACHE_TIME'=>'3600','CACHE_GROUPS'=>'Y','DISPLAY_COMPARE'=>'N','SHOW_OLD_PRICE'=>'N','SHOW_DISCOUNT_PERCENT'=>'N','PRODUCT_DISPLAY_MODE'=>'N','HIDE_NOT_AVAILABLE'=>'N','PAGER_TEMPLATE'=>'','DISPLAY_TOP_PAGER'=>'N','DISPLAY_BOTTOM_PAGER'=>'N','COMPATIBLE_MODE'=>'Y'],false); ?>
   <?php else: ?><p class="empty-note">Запустите установщик NORDEN, чтобы добавить демонстрационные товары.</p><?php endif; ?>
 </section>
+<section class="section section--cream"><div class="container">
+  <div class="section-heading"><div><p class="eyebrow">ИДЕЯ ДЛЯ СЛЕДУЮЩЕГО ВЫХОДА</p><h2>Случайный <em>выбор NORDEN</em></h2></div></div>
+  <?php $APPLICATION->IncludeComponent('norden:random.product','.default',['IBLOCK_TYPE'=>'norden','IBLOCK_CODE'=>'products','CACHE_TIME'=>3600],false); ?>
+</div></section>
 <section class="story-band">
   <div class="story-band__photo"></div><div class="story-band__copy"><p class="eyebrow eyebrow--light">МЫ ЗНАЕМ, ЗАЧЕМ ТЫ ИДЁШЬ</p><h2>Не продаём вещи.<br><em>Помогаем собирать впечатления.</em></h2><p>Каждый товар в NORDEN проходит отбор по трём критериям: надёжность, функциональность и разумный вес. Без лишнего. Только то, что действительно работает.</p><a class="button button--outline-light" href="/about/">Узнать о нас <span>↗</span></a></div>
 </section>
