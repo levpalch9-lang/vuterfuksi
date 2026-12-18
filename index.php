@@ -29,6 +29,7 @@ $productBlock = CIBlock::GetList([], ['TYPE'=>'norden','CODE'=>'products','CHECK
       <a class="category-card" href="/catalog/?category=tents"><img src="https://images.unsplash.com/photo-1631740694409-580a251e4ab8?auto=format&fit=crop&w=900&q=85" alt="Палатка среди высоких деревьев" loading="lazy"><span class="category-card__number">02</span><span class="category-card__name">Палатки <i>↗</i></span></a>
       <a class="category-card" href="/catalog/?category=shoes"><img src="https://images.unsplash.com/photo-1689163745514-ecca45d51f0e?auto=format&fit=crop&w=900&q=85" alt="Туристические ботинки на скале" loading="lazy"><span class="category-card__number">03</span><span class="category-card__name">Обувь <i>↗</i></span></a>
       <a class="category-card" href="/catalog/?category=cooking"><img src="https://images.unsplash.com/photo-1742799050770-8073eac5304a?auto=format&fit=crop&w=900&q=85" alt="Компактная походная горелка" loading="lazy"><span class="category-card__number">04</span><span class="category-card__name">Кемпинг <i>↗</i></span></a>
+      <a class="category-card" href="/catalog/?category=accessories"><img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85" alt="Туристическая бутылка" loading="lazy"><span class="category-card__number">05</span><span class="category-card__name">Аксессуары <i>↗</i></span></a>
     </div>
   </div>
 </section>
