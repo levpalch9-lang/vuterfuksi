@@ -101,7 +101,7 @@ try {
 
     $site = new CSite();
     $siteRow = CSite::GetByID(SITE_ID)->Fetch();
-    if ($siteRow && ($siteRow['SITE_NAME'] ?? '') !== 'NORDEN') {
+    if ($siteRow) {
         $site->Update(SITE_ID, ['SITE_NAME' => 'NORDEN', 'TEMPLATE' => [['CONDITION' => '', 'SORT' => 1, 'TEMPLATE' => 'norden']]]);
     }
 
