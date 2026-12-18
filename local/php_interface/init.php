@@ -104,7 +104,7 @@ function NordenNotifyNewProduct(&$fields): void
     $productUrl = '/catalog/'.rawurlencode((string)$element['CODE']).'/';
     $host = trim((string)COption::GetOptionString('main','server_name',''));
     if ($host !== '') {
-        $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https://' : 'https://';
+        $scheme = 'https://';
         $productUrl = $scheme.$host.$productUrl;
     }
 
@@ -113,7 +113,7 @@ function NordenNotifyNewProduct(&$fields): void
     $users = CUser::GetList($byUser,$orderUser,['ACTIVE'=>'Y']);
     while ($user = $users->Fetch()) {
         $email = trim((string)($user['EMAIL'] ?? ''));
-        if ($email === '' || !check_email($email)) continue;
+        if ($email === '' || !filter_var($email,FILTER_VALIDATE_EMAIL)) continue;
         $groups = CUser::GetUserGroup((int)$user['ID']);
         if (!in_array($groupId,$groups,true) && !in_array((string)$groupId,$groups,true)) continue;
 
