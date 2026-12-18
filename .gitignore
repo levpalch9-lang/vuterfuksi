@@ -1,0 +1,17 @@
+# 1C-Bitrix CMS core and server-generated files
+/bitrix/
+/upload/
+
+# Local database and site credentials
+/bitrix/.settings.php
+/bitrix/php_interface/dbconn.php
+/local/php_interface/dbconn.php
+/.settings.php
+
+# Runtime, editor and archive files
+*.log
+*.sql
+*.zip
+.DS_Store
+.idea/
+.vscode/
