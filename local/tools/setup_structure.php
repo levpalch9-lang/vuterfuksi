@@ -304,6 +304,15 @@ try {
     COption::SetOptionString('main','new_user_registration_email_confirmation','Y');
     COption::SetOptionString('main','captcha_registration','Y');
 
+    // Штатная оптимизация главного модуля: объединение CSS/JS и сжатые копии.
+    COption::SetOptionString('main','optimize_css_files','Y');
+    COption::SetOptionString('main','optimize_js_files','Y');
+    COption::SetOptionString('main','use_minified_assets','Y');
+    COption::SetOptionString('main','compres_css_js_files',extension_loaded('zlib') ? 'Y' : 'N');
+    if (!extension_loaded('zlib')) {
+        AddMessage2Log('Расширение zlib недоступно: создание .gz-копий CSS/JS не включено. Проверьте PHP extensions на хостинге.','norden.performance');
+    }
+
     // Файлы страниц копируются на сервер напрямую, поэтому добавляем правила ЧПУ программно.
     $rewriteRules = [
         ['SITE_ID'=>SITE_ID,'CONDITION'=>'#^/catalog/#','RULE'=>'','ID'=>'bitrix:catalog','PATH'=>'/catalog/index.php'],
@@ -322,6 +331,7 @@ try {
     if ($siteRow) {
         $site->Update(SITE_ID,[
             'SITE_NAME'=>'NORDEN',
+            'SERVER_NAME'=>'levislmf.beget.tech',
             'TEMPLATE'=>[['CONDITION'=>'','SORT'=>1,'TEMPLATE'=>'college_template']],
         ]);
     }
@@ -330,7 +340,7 @@ try {
     echo '<h1>Структура NORDEN готова</h1>';
     echo '<p>Подготовлены 5 инфоблоков, свойства товаров, пять категорий каталога, права контент-менеджера и почтовые шаблоны.</p>';
     echo '<p><strong>Товары, новости, заказы, обращения и пользователи не добавлялись.</strong></p>';
-    echo '<p>Регистрация настроена с обязательным e-mail и подтверждением. Менеджеров нужно создать самостоятельно и добавить в группу «Контент-менеджер NORDEN».</p>';
+    echo '<p>Регистрация настроена с CAPTCHA и подтверждением e-mail. Объединение CSS/JS включено; сжатые копии создаются при наличии zlib. Менеджеров нужно создать самостоятельно и добавить в группу «Контент-менеджер NORDEN».</p>';
     echo '<p><a href="/">Открыть сайт</a> · <a href="/bitrix/admin/iblock_admin.php?lang=ru">Управление инфоблоками</a></p>';
     echo '<p style="color:#9a4f30">После проверки обязательно удалите /local/tools/setup_structure.php.</p></main>';
 } catch (Throwable $error) {
