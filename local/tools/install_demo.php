@@ -80,9 +80,21 @@ try {
 
   $sections=[];
   foreach (['Рюкзаки','Палатки','Туристическая обувь','Кемпинг и кухня','Аксессуары'] as $i=>$sectionName) {
-    $row=CIBlockSection::GetList([],['IBLOCK_ID'=>$products,'NAME'=>$sectionName])->Fetch();
-    if ($row) $sections[$sectionName]=(int)$row['ID'];
-    else { $sec=new CIBlockSection(); $sections[$sectionName]=(int)$sec->Add(['IBLOCK_ID'=>$products,'NAME'=>$sectionName,'CODE'=>'category-'.($i+1),'ACTIVE'=>'Y','SORT'=>($i+1)*100]); }
+    $sectionCode='category-'.($i+1);
+    $row=CIBlockSection::GetList([],['IBLOCK_ID'=>$products,'NAME'=>$sectionName],false,false,['ID','CODE'])->Fetch();
+    if ($row) {
+      $sectionId=(int)$row['ID'];
+      if ((string)$row['CODE']!==$sectionCode) {
+        $sec=new CIBlockSection();
+        if (!$sec->Update($sectionId,['CODE'=>$sectionCode])) throw new Exception('Не удалось обновить код категории '.$sectionName.': '.$sec->LAST_ERROR);
+      }
+      $sections[$sectionName]=$sectionId;
+    } else {
+      $sec=new CIBlockSection();
+      $sectionId=(int)$sec->Add(['IBLOCK_ID'=>$products,'NAME'=>$sectionName,'CODE'=>$sectionCode,'ACTIVE'=>'Y','SORT'=>($i+1)*100]);
+      if (!$sectionId) throw new Exception('Не удалось создать категорию '.$sectionName.': '.$sec->LAST_ERROR);
+      $sections[$sectionName]=$sectionId;
+    }
   }
 
   $goods=[
