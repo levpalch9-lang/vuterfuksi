@@ -130,7 +130,7 @@ try {
 
   if (!CEventType::GetList(['TYPE_ID'=>'NORDEN_NEW_PRODUCT','LID'=>'ru'])->Fetch()) {
     $type=new CEventType(); $type->Add(['LID'=>'ru','EVENT_NAME'=>'NORDEN_NEW_PRODUCT','NAME'=>'Добавлен товар NORDEN','DESCRIPTION'=>'#ID# — ID; #NAME# — название; #CODE# — символьный код.']);
-    $template=new CEventMessage(); $template->Add(['ACTIVE'=>'Y','EVENT_NAME'=>'NORDEN_NEW_PRODUCT','LID'=>[SITE_ID],'EMAIL_FROM'=>'#DEFAULT_EMAIL_FROM#','EMAIL_TO'=>'hello@norden-outdoor.ru','SUBJECT'=>'Новый товар NORDEN: #NAME#','BODY'=>'Добавлен товар #NAME# (ID #ID#, код #CODE#).']);
+    $template=new CEventMessage(); $template->Add(['ACTIVE'=>'Y','EVENT_NAME'=>'NORDEN_NEW_PRODUCT','LID'=>[SITE_ID],'EMAIL_FROM'=>'#DEFAULT_EMAIL_FROM#','EMAIL_TO'=>'#DEFAULT_EMAIL_FROM#','SUBJECT'=>'Новый товар NORDEN: #NAME#','BODY'=>'Добавлен товар #NAME# (ID #ID#, код #CODE#).']);
   }
   echo '<div style="font:16px/1.6 Arial,sans-serif;max-width:760px;margin:40px auto;padding:30px;background:#f3f2ec;color:#202923">';
   echo '<h1>NORDEN: установка завершена</h1><p>Создано инфоблоков: 4. Группа контент-менеджеров: '.(int)$editorGroupId.'. Добавлено новых товаров: '.(int)$addedProducts.'; новостей: '.(int)$addedNews.'; заказов: '.(int)$addedOrders.'.</p>';
