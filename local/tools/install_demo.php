@@ -144,8 +144,18 @@ try {
   }
 
   if (!CEventType::GetList(['TYPE_ID'=>'NORDEN_NEW_PRODUCT','LID'=>'ru'])->Fetch()) {
-    $type=new CEventType(); $type->Add(['LID'=>'ru','EVENT_NAME'=>'NORDEN_NEW_PRODUCT','NAME'=>'Добавлен товар NORDEN','DESCRIPTION'=>'#ID# — ID; #NAME# — название; #CODE# — символьный код.']);
-    $template=new CEventMessage(); $template->Add(['ACTIVE'=>'Y','EVENT_NAME'=>'NORDEN_NEW_PRODUCT','LID'=>[SITE_ID],'EMAIL_FROM'=>'#DEFAULT_EMAIL_FROM#','EMAIL_TO'=>'#DEFAULT_EMAIL_FROM#','SUBJECT'=>'Новый товар NORDEN: #NAME#','BODY'=>'Добавлен товар #NAME# (ID #ID#, код #CODE#).']);
+    $type=new CEventType();
+    if (!$type->Add(['LID'=>'ru','EVENT_NAME'=>'NORDEN_NEW_PRODUCT','NAME'=>'Добавлен товар NORDEN','DESCRIPTION'=>'#ID# — ID; #NAME# — название; #CODE# — символьный код.'])) {
+      AddMessage2Log('Не удалось создать тип почтового события NORDEN_NEW_PRODUCT','norden');
+    }
+  }
+  $messageBy='id'; $messageOrder='desc';
+  $mailTemplate=CEventMessage::GetList($messageBy,$messageOrder,['EVENT_NAME'=>'NORDEN_NEW_PRODUCT','LID'=>SITE_ID])->Fetch();
+  if (!$mailTemplate) {
+    $template=new CEventMessage();
+    if (!$template->Add(['ACTIVE'=>'Y','EVENT_NAME'=>'NORDEN_NEW_PRODUCT','LID'=>[SITE_ID],'EMAIL_FROM'=>'#DEFAULT_EMAIL_FROM#','EMAIL_TO'=>'#DEFAULT_EMAIL_FROM#','SUBJECT'=>'Новый товар NORDEN: #NAME#','BODY'=>'Добавлен товар #NAME# (ID #ID#, код #CODE#).'])) {
+      AddMessage2Log('Не удалось создать почтовый шаблон NORDEN_NEW_PRODUCT','norden');
+    }
   }
   echo '<div style="font:16px/1.6 Arial,sans-serif;max-width:760px;margin:40px auto;padding:30px;background:#f3f2ec;color:#202923">';
   echo '<h1>NORDEN: установка завершена</h1><p>Создано инфоблоков: 4. Группа контент-менеджеров: '.(int)$editorGroupId.'. Добавлено новых товаров: '.(int)$addedProducts.'; новостей: '.(int)$addedNews.'; заказов: '.(int)$addedOrders.'.</p>';
