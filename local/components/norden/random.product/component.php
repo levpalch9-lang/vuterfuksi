@@ -11,6 +11,7 @@ if (!Loader::includeModule('iblock')) {
 }
 
 $cacheTime = max(0, (int)($arParams['CACHE_TIME'] ?? 3600));
+if (($arParams['CACHE_TYPE'] ?? 'A') === 'N') $cacheTime = 0;
 if (!$this->startResultCache($cacheTime, [$arParams['IBLOCK_TYPE'] ?? 'norden', $arParams['IBLOCK_CODE'] ?? 'products'])) {
     return;
 }
