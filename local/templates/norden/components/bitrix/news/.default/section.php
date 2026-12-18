@@ -1,0 +1,3 @@
+<?php
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+$APPLICATION->IncludeComponent('bitrix:news.list','norden',['IBLOCK_TYPE'=>$arParams['IBLOCK_TYPE'],'IBLOCK_ID'=>$arParams['IBLOCK_ID'],'NEWS_COUNT'=>$arParams['NEWS_COUNT'],'PARENT_SECTION'=>$arResult['VARIABLES']['SECTION_ID'] ?? 0,'FIELD_CODE'=>$arParams['LIST_FIELD_CODE'],'PROPERTY_CODE'=>$arParams['LIST_PROPERTY_CODE'],'DETAIL_URL'=>$arResult['FOLDER'].$arResult['URL_TEMPLATES']['detail'],'SET_TITLE'=>'N','CACHE_TYPE'=>'A','CACHE_TIME'=>'1800','DISPLAY_BOTTOM_PAGER'=>'Y','PAGER_TEMPLATE'=>''],$component);
