@@ -21,7 +21,7 @@ NORDEN разворачивается отдельно от остальных �
 
 **Текущая конфигурация:** каталог `norden/public_html`, адрес `http://levislmf.beget.tech/`, база `levislmf_norden`, пользователь `levislmf_norden`, сервер БД `localhost`. Минимум для CMS: PHP 8.2 и MySQL 8.0; рекомендуется PHP 8.4 или новее. Точную совместимость окружения проверит мастер BitrixSetup. Пароль базы в репозитории не хранится.
 
-Быстрый старт для текущей установки: [docs/BEGET-CURRENT-SETUP.md](docs/BEGET-CURRENT-SETUP.md). Полная инструкция: [docs/BEGET-DEPLOY.md](docs/BEGET-DEPLOY.md).
+Установщик после загрузки товаров и новостей автоматически назначает шаблон NORDEN текущему сайту. Быстрый старт: [docs/BEGET-CURRENT-SETUP.md](docs/BEGET-CURRENT-SETUP.md). Полная инструкция: [docs/BEGET-DEPLOY.md](docs/BEGET-DEPLOY.md).
 
 **Важно:** этот репозиторий содержит исходники NORDEN, но не ядро 1С-Битрикс. Сначала установите чистую CMS официальным установщиком, затем скопируйте содержимое проекта в корень `norden/public_html`, не перезаписывая `/bitrix/`, `/upload/` и конфигурацию БД.
 
