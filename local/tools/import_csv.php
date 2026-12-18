@@ -35,7 +35,7 @@ $delimiters = [';' => substr_count($firstLine, ';'), ',' => substr_count($firstL
 arsort($delimiters);
 $delimiter = (string)array_key_first($delimiters);
 rewind($handle);
-$headers = fgetcsv($handle, 0, $delimiter, '"', '\\\\');
+$headers = fgetcsv($handle, 0, $delimiter, '"', '');
 if (!$headers) {
     fclose($handle);
     exit("Не удалось прочитать заголовки CSV.\n");
