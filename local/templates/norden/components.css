@@ -32,3 +32,16 @@
 .orders-table th{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);background:var(--cream)}
 .orders-table td{color:var(--ink)}
 @media(max-width:640px){.order-form{padding:20px}.personal-orders-heading{align-items:start;flex-direction:column;margin-top:42px}.personal-orders-title{font-size:28px}.orders-table th,.orders-table td{padding:10px 8px;font-size:10px}}
+
+/* Editorial submission */
+.news-submit-page{max-width:980px}
+.news-submit-form{margin:28px 0 34px;padding:clamp(20px,4vw,36px);background:#fff;border:1px solid var(--line)}
+.news-submit-form form{display:grid;gap:18px}
+.news-submit-form label{display:grid;gap:8px;font-size:12px;font-weight:700;color:var(--ink)}
+.news-submit-form input[type="text"],.news-submit-form input[type="date"],.news-submit-form input[type="file"],.news-submit-form textarea,.news-submit-form select{width:100%;max-width:100%;padding:13px 15px;border:1px solid #d5dbd2;background:#fbfaf7;color:var(--ink);font:14px var(--font)}
+.news-submit-form textarea{min-height:120px;resize:vertical}
+.news-submit-form input:focus,.news-submit-form textarea:focus,.news-submit-form select:focus{outline:2px solid #b7c6b8;outline-offset:1px}
+.news-submit-form input[type="submit"],.news-submit-form button[type="submit"]{justify-self:start;min-height:48px;padding:0 24px;border:0;background:var(--ink);color:#fff;font:700 11px var(--font);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.news-submit-form img{max-width:100%;height:auto}
+.news-submit-form .error{color:#a3422e}
+.news-submit-page>.text-link{display:inline-block;margin-top:12px}
