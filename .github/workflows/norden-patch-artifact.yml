@@ -4,10 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - "local/templates/norden/header.php"
-      - "local/templates/norden/footer.php"
-      - "local/templates/norden/script.js"
-      - "local/templates/norden/style.css"
+      - "local/templates/norden/**"
+      - "local/templates/college_template/**"
       - "index.php"
       - "about/index.php"
       - "contacts/index.php"
@@ -21,14 +19,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble patch
+      - name: Assemble complete patch for both possible active templates
         run: |
           mkdir -p dist
+          for template in norden college_template; do
+            for file in header.php footer.php script.js style.css components.css info-pages.css; do
+              item="local/templates/$template/$file"
+              if [ -f "$item" ]; then
+                mkdir -p "dist/$(dirname "$item")"
+                cp "$item" "dist/$item"
+              fi
+            done
+          done
           for item in \
-            local/templates/norden/header.php \
-            local/templates/norden/footer.php \
-            local/templates/norden/script.js \
-            local/templates/norden/style.css \
             index.php \
             about/index.php \
             contacts/index.php \
@@ -38,9 +41,8 @@ jobs:
             mkdir -p "dist/$(dirname "$item")"
             cp "$item" "dist/$item"
           done
-
       - uses: actions/upload-artifact@v4
         with:
-          name: NORDEN-PATCH
+          name: NORDEN-UNIVERSAL-PATCH
           path: dist/
           retention-days: 7
