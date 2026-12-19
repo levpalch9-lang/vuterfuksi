@@ -323,11 +323,12 @@ try {
         ['SITE_ID'=>SITE_ID,'CONDITION'=>'#^/news/#','RULE'=>'','ID'=>'bitrix:news','PATH'=>'/news/index.php'],
     ];
     foreach ($rewriteRules as $rule) {
-        $existingRule = CUrlRewriter::GetList([],[
+        // CUrlRewriter::GetList() returns an array, not CDBResult.
+        $existingRules = CUrlRewriter::GetList([
             'SITE_ID'=>SITE_ID,
             'CONDITION'=>$rule['CONDITION'],
-        ])->Fetch();
-        if (!$existingRule) CUrlRewriter::Add($rule);
+        ]);
+        if (empty($existingRules)) CUrlRewriter::Add($rule);
     }
 
     $site = new CSite();
