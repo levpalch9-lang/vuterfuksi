@@ -39,5 +39,5 @@
   </div>
 </footer>
 </div>
-<script src="/local/templates/norden/script.js?v=20261219-6" defer></script>
+<script src="<?=htmlspecialcharsbx(SITE_TEMPLATE_PATH)?>/script.js?v=20261219-7" defer></script>
 </body></html>
