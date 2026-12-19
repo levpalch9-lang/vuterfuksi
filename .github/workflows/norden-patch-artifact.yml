@@ -19,17 +19,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble complete patch for both possible active templates
+      - name: Assemble complete NORDEN patch
         run: |
-          mkdir -p dist
+          mkdir -p dist/local/templates
           for template in norden college_template; do
-            for file in header.php footer.php script.js style.css components.css info-pages.css; do
-              item="local/templates/$template/$file"
-              if [ -f "$item" ]; then
-                mkdir -p "dist/$(dirname "$item")"
-                cp "$item" "dist/$item"
-              fi
-            done
+            if [ -d "local/templates/$template" ]; then
+              cp -R "local/templates/$template" "dist/local/templates/"
+            fi
           done
           for item in \
             index.php \
@@ -41,6 +37,7 @@ jobs:
             mkdir -p "dist/$(dirname "$item")"
             cp "$item" "dist/$item"
           done
+          find dist -type f -print
       - uses: actions/upload-artifact@v4
         with:
           name: NORDEN-UNIVERSAL-PATCH
