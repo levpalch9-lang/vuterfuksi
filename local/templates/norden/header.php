@@ -1,9 +1,13 @@
 <?php
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 use Bitrix\Main\Page\Asset;
-Asset::getInstance()->addCss(SITE_TEMPLATE_PATH.'/style.css');
-Asset::getInstance()->addCss(SITE_TEMPLATE_PATH.'/components.css');
-Asset::getInstance()->addJs(SITE_TEMPLATE_PATH.'/script.js');
+
+// Версия в URL принудительно обновляет CSS/JS после выкладки на хостинг.
+$asset = Asset::getInstance();
+$asset->addCss(SITE_TEMPLATE_PATH.'/style.css?v=20261219-3');
+$asset->addCss(SITE_TEMPLATE_PATH.'/components.css?v=20261219-3');
+$asset->addCss(SITE_TEMPLATE_PATH.'/info-pages.css?v=20261219-3');
+$asset->addJs(SITE_TEMPLATE_PATH.'/script.js?v=20261219-3');
 ?><!doctype html>
 <html lang="ru">
 <head>
@@ -11,6 +15,7 @@ Asset::getInstance()->addJs(SITE_TEMPLATE_PATH.'/script.js');
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <?php $APPLICATION->ShowHead(); ?>
   <title><?php $APPLICATION->ShowTitle(); ?> | NORDEN</title>
+  <meta name="theme-color" content="#263a30">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
