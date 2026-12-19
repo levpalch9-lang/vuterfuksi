@@ -4,16 +4,16 @@ use Bitrix\Main\Page\Asset;
 
 // Версия в URL принудительно обновляет CSS/JS после выкладки на хостинг.
 $asset = Asset::getInstance();
-$asset->addCss(SITE_TEMPLATE_PATH.'/style.css?v=20261219-2');
-$asset->addCss(SITE_TEMPLATE_PATH.'/components.css?v=20261219-2');
-$asset->addCss(SITE_TEMPLATE_PATH.'/info-pages.css?v=20261219-2');
-$asset->addJs(SITE_TEMPLATE_PATH.'/script.js?v=20261219-2');
 ?><!doctype html>
 <html lang="ru">
 <head>
   <meta charset="<?=LANG_CHARSET?>">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <?php $APPLICATION->ShowHead(); ?>
+  <!-- Прямое подключение CSS: обходим возможный устаревший объединённый CSS-кэш Bitrix. -->
+  <link rel="stylesheet" href="<?=htmlspecialcharsbx(SITE_TEMPLATE_PATH)?>/style.css?v=20261219-6">
+  <link rel="stylesheet" href="<?=htmlspecialcharsbx(SITE_TEMPLATE_PATH)?>/components.css?v=20261219-6">
+  <link rel="stylesheet" href="<?=htmlspecialcharsbx(SITE_TEMPLATE_PATH)?>/info-pages.css?v=20261219-6">
   <title><?php $APPLICATION->ShowTitle(); ?> | NORDEN</title>
   <meta name="theme-color" content="#263a30">
   <link rel="preconnect" href="https://fonts.googleapis.com">
