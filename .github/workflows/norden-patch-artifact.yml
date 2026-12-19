@@ -1,0 +1,47 @@
+name: Build NORDEN hosting patch
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "local/templates/norden/header.php"
+      - "local/templates/norden/footer.php"
+      - "local/templates/norden/script.js"
+      - "local/templates/norden/style.css"
+      - "index.php"
+      - "about/index.php"
+      - "contacts/index.php"
+      - "how-to-buy/index.php"
+      - "delivery/index.php"
+      - "guarantee/index.php"
+      - ".github/workflows/norden-patch-artifact.yml"
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble patch
+        run: |
+          mkdir -p dist
+          for item in \
+            local/templates/norden/header.php \
+            local/templates/norden/footer.php \
+            local/templates/norden/script.js \
+            local/templates/norden/style.css \
+            index.php \
+            about/index.php \
+            contacts/index.php \
+            how-to-buy/index.php \
+            delivery/index.php \
+            guarantee/index.php; do
+            mkdir -p "dist/$(dirname "$item")"
+            cp "$item" "dist/$item"
+          done
+          cd dist
+          zip -qr ../NORDEN-PATCH.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NORDEN-PATCH
+          path: NORDEN-PATCH.zip
+          retention-days: 7
