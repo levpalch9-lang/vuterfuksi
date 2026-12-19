@@ -13,7 +13,7 @@ $APPLICATION->SetTitle('О компании NORDEN');
   </div>
 </section>
 <figure class="about-photo">
-  <img src="https://images.unsplash.com/photo-1563473662583-3753209fb43c?auto=format&fit=crop&w=2000&q=85" alt="Палатка в тихом хвойном лесу" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1559580226-22664019817c?auto=format&fit=crop&w=2000&q=85" alt="Палатка в тихом хвойном лесу" loading="lazy">
   <figcaption>Найди свой темп. Выбери свой маршрут.</figcaption>
 </figure>
 <section class="container section values-grid">
